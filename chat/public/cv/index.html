@@ -1,1300 +1,730 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>James W. Gray, M.Ed. — AI &amp; Future Technologies Educator · EdTech Systems Architect</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
-    rel="stylesheet">
-  <style>
-    :root {
-      --ink: #1c2b39;
-      --ink-soft: #33455a;
-      --paper: #f7f5f0;
-      --manila: #e9e1cd;
-      --seal: #a9773f;
-      --seal-deep: #8a5f30;
-      --ledger: #2b4a49;
-      --muted: #6b6255;
-      --line: #cfc6ac;
-      --white: #fffdfa;
-      --radius: 2px;
-      --max: 1100px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      * {
-        animation-duration: 0.001ms !important;
-        transition-duration: 0.001ms !important;
-      }
-    }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: 'Inter', sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4 {
-      font-family: 'Fraunces', serif;
-      margin: 0;
-      letter-spacing: -0.01em;
-    }
-
-    .wrap {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-
-    .eyebrow {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--seal-deep);
-      font-weight: 500;
-    }
-
-    /* NAV */
-    header.nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(247, 245, 240, 0.94);
-      backdrop-filter: blur(6px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav-inner {
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 14px 28px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .nav-mark {
-      font-family: 'Fraunces', serif;
-      font-weight: 600;
-      font-size: 18px;
-      letter-spacing: -0.01em;
-    }
-
-    .nav-mark span {
-      color: var(--seal);
-    }
-
-    nav.links {
-      display: flex;
-      gap: 22px;
-      font-size: 13.5px;
-      font-weight: 500;
-    }
-
-    nav.links a {
-      text-decoration: none;
-      color: var(--ink-soft);
-      position: relative;
-      padding: 2px 0;
-    }
-
-    nav.links a:hover,
-    nav.links a:focus-visible {
-      color: var(--ink);
-    }
-
-    nav.links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -2px;
-      width: 0;
-      height: 1px;
-      background: var(--seal);
-      transition: width .25s ease;
-    }
-
-    nav.links a:hover::after,
-    nav.links a:focus-visible::after {
-      width: 100%;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--ink);
-      color: var(--white);
-      padding: 10px 18px;
-      border-radius: var(--radius);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      border: 1px solid var(--ink);
-      transition: background .2s ease, color .2s ease, transform .15s ease;
-    }
-
-    .btn:hover,
-    .btn:focus-visible {
-      background: var(--seal);
-      border-color: var(--seal);
-      transform: translateY(-1px);
-    }
-
-    .btn.ghost {
-      background: transparent;
-      color: var(--ink);
-      border: 1px solid var(--ink);
-    }
-
-    .btn.ghost:hover,
-    .btn.ghost:focus-visible {
-      background: var(--ink);
-      color: var(--white);
-    }
-
-    .btn:focus-visible,
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--seal);
-      outline-offset: 2px;
-    }
-
-    /* HERO — styled as an issued credential */
-    .hero {
-      padding: 56px 0 40px;
-    }
-
-    .credential {
-      border: 1.5px solid var(--ink);
-      padding: 44px 40px;
-      position: relative;
-      background: var(--white);
-    }
-
-    .credential::before {
-      content: "";
-      position: absolute;
-      inset: 7px;
-      border: 1px solid var(--line);
-      pointer-events: none;
-    }
-
-    .credential-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 28px;
-      margin-bottom: 28px;
-    }
-
-    .credential-top .eyebrow {
-      margin-bottom: 10px;
-    }
-
-    .credential h1 {
-      font-size: clamp(34px, 4.8vw, 52px);
-      font-weight: 600;
-      line-height: 1.06;
-    }
-
-    .credential .role {
-      margin-top: 12px;
-      font-size: 16.5px;
-      color: var(--ink-soft);
-      max-width: 600px;
-    }
-
-    .badge-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .pill {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      padding: 4px 10px;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    .pill.highlight {
-      border-color: var(--seal);
-      background: #fdf8f0;
-      color: var(--seal-deep);
-      font-weight: 600;
-    }
-
-    .portrait-stack {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .portrait {
-      width: 128px;
-      height: 164px;
-      object-fit: cover;
-      border: 1px solid var(--ink);
-      filter: grayscale(8%);
-    }
-
-    .fields {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
-      border-top: 1px solid var(--line);
-      padding-top: 22px;
-      margin-top: 8px;
-    }
-
-    .field dt {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .field dd {
-      margin: 0;
-      font-size: 14px;
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 12px;
-      margin-top: 28px;
-      flex-wrap: wrap;
-    }
-
-    /* SECTION shell */
-    section {
-      padding: 64px 0;
-    }
-
-    section.alt {
-      background: var(--manila);
-    }
-
-    .section-head {
-      max-width: 700px;
-      margin-bottom: 36px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(26px, 3.4vw, 36px);
-      margin-top: 8px;
-    }
-
-    .section-head p {
-      color: var(--ink-soft);
-      margin-top: 12px;
-      font-size: 15.5px;
-    }
-
-    /* ABOUT */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 48px;
-      align-items: start;
-    }
-
-    .about-grid p {
-      margin: 0 0 16px;
-      color: var(--ink-soft);
-      font-size: 15.5px;
-    }
-
-    blockquote {
-      margin: 18px 0;
-      padding: 16px 0 16px 22px;
-      border-left: 2px solid var(--seal);
-      font-family: 'Fraunces', serif;
-      font-size: 18px;
-      font-style: italic;
-      color: var(--ink);
-    }
-
-    .stat-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .stat-list div {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 13.5px;
-    }
-
-    .stat-list dt {
-      font-family: 'IBM Plex Mono', monospace;
-      color: var(--muted);
-      letter-spacing: .03em;
-      flex-shrink: 0;
-    }
-
-    .stat-list dd {
-      margin: 0;
-      font-weight: 600;
-      text-align: right;
-    }
-
-    /* AI SYSTEMS & CURRICULUM MATRIX */
-    .systems-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-    }
-
-    .system-card {
-      background: var(--white);
-      border: 1.5px solid var(--ink);
-      padding: 28px 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .system-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 12px;
-    }
-
-    .system-head h3 {
-      font-size: 20px;
-      font-weight: 600;
-    }
-
-    .system-tag {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 3px 9px;
-      background: var(--manila);
-      color: var(--seal-deep);
-      font-weight: 600;
-    }
-
-    .system-card p {
-      margin: 0;
-      font-size: 14.5px;
-      color: var(--ink-soft);
-    }
-
-    .system-card ul {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 14px;
-      color: var(--ink-soft);
-    }
-
-    .system-card li {
-      margin-bottom: 5px;
-    }
-
-    .tech-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: auto;
-      padding-top: 10px;
-    }
-
-    .tech-chips span {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      padding: 2px 8px;
-      color: var(--ink-soft);
-    }
-
-    /* EXPERIENCE — ledger timeline */
-    .timeline {
-      border-top: 1px solid var(--ink);
-    }
-
-    .role-row {
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 28px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .role-row .dates {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12.5px;
-      color: var(--seal-deep);
-      letter-spacing: .02em;
-      padding-top: 4px;
-      font-weight: 600;
-    }
-
-    .role-row h3 {
-      font-size: 19.5px;
-      font-weight: 600;
-    }
-
-    .role-row .org {
-      color: var(--seal-deep);
-      font-size: 14.5px;
-      font-weight: 600;
-      margin-top: 2px;
-      margin-bottom: 12px;
-    }
-
-    .role-row ul {
-      margin: 0;
-      padding-left: 18px;
-      color: var(--ink-soft);
-      font-size: 14.5px;
-    }
-
-    .role-row li {
-      margin-bottom: 6px;
-    }
-
-    /* VIDEO */
-    .video-frame {
-      border: 1.5px solid var(--ink);
-      padding: 10px;
-      background: var(--white);
-      max-width: 420px;
-    }
-
-    .video-frame .ratio {
-      position: relative;
-      width: 100%;
-      padding-top: 177.7%;
-      background: #000;
-    }
-
-    .video-frame .ratio iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .video-caption {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 10px;
-      text-align: center;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-    }
-
-    .video-wrap {
-      display: flex;
-      gap: 40px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .video-copy {
-      flex: 1;
-      min-width: 260px;
-    }
-
-    .video-copy p {
-      color: var(--ink-soft);
-      font-size: 15.5px;
-    }
-
-    /* CREDENTIALS LEDGER */
-    .doc-primary {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 44px;
-    }
-
-    .ledger-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1px;
-      background: var(--ink);
-      border: 1px solid var(--ink);
-    }
-
-    .seal-card {
-      background: var(--white);
-      padding: 26px 24px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: background .2s ease;
-    }
-
-    .seal-card:hover,
-    .seal-card:focus-visible {
-      background: #fbf9f4;
-    }
-
-    .seal-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1.5px solid var(--seal);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Fraunces', serif;
-      font-weight: 600;
-      color: var(--seal-deep);
-      font-size: 13.5px;
-      flex-shrink: 0;
-    }
-
-    .seal-card h3 {
-      font-size: 16.5px;
-      font-weight: 600;
-      margin-top: 4px;
-    }
-
-    .seal-card .issuer {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .seal-card .expand {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height .35s ease;
-    }
-
-    .seal-card.open .expand {
-      max-height: 520px;
-      margin-top: 8px;
-    }
-
-    .expand img {
-      border: 1px solid var(--line);
-      margin-bottom: 12px;
-      max-height: 280px;
-      width: 100%;
-      object-fit: contain;
-      background: var(--paper);
-    }
-
-    .expand .btn {
-      width: 100%;
-      justify-content: center;
-    }
-
-    .toggle-hint {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
-      color: var(--seal-deep);
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      margin-top: auto;
-    }
-
-    /* FOOTER */
-    footer {
-      padding: 56px 0 60px;
-      border-top: 1px solid var(--line);
-    }
-
-    .foot-grid {
-      display: flex;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-      align-items: flex-end;
-    }
-
-    .foot-grid h2 {
-      font-size: 26px;
-    }
-
-    .foot-grid p {
-      color: var(--ink-soft);
-      margin-top: 10px;
-      max-width: 420px;
-      font-size: 14.5px;
-    }
-
-    .foot-contact {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 14.5px;
-      align-items: flex-start;
-    }
-
-    .foot-contact a {
-      text-decoration: none;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .foot-contact a:hover {
-      border-color: var(--seal);
-    }
-
-    .fine {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 34px;
-      letter-spacing: .02em;
-    }
-
-    @media (max-width:860px) {
-      .fields {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .systems-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .role-row {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-
-      .credential {
-        padding: 30px 22px;
-      }
-
-      nav.links {
-        display: none;
-      }
-
-      .video-wrap {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>James W. Gray, M.Ed. — AI &amp; Future Technologies Educator · EdTech Systems Architect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2b39;
+    --ink-soft:#33455a;
+    --paper:#f7f5f0;
+    --manila:#e9e1cd;
+    --seal:#a9773f;
+    --seal-deep:#8a5f30;
+    --ledger:#2b4a49;
+    --muted:#6b6255;
+    --line:#cfc6ac;
+    --white:#fffdfa;
+    --radius:2px;
+    --max:1100px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  h1,h2,h3,h4{font-family:'Fraunces',serif;margin:0;letter-spacing:-0.01em;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--seal-deep);
+    font-weight:500;
+  }
+
+  /* NAV */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,245,240,0.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--max);margin:0 auto;padding:14px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .nav-mark{font-family:'Fraunces',serif;font-weight:600;font-size:18px;letter-spacing:-0.01em;}
+  .nav-mark span{color:var(--seal);}
+  nav.links{display:flex;gap:22px;font-size:13.5px;font-weight:500;}
+  nav.links a{text-decoration:none;color:var(--ink-soft);position:relative;padding:2px 0;}
+  nav.links a:hover, nav.links a:focus-visible{color:var(--ink);}
+  nav.links a::after{
+    content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--seal);
+    transition:width .25s ease;
+  }
+  nav.links a:hover::after, nav.links a:focus-visible::after{width:100%;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--ink);color:var(--white);
+    padding:10px 18px;border-radius:var(--radius);
+    text-decoration:none;font-size:13px;font-weight:600;
+    letter-spacing:0.02em;
+    border:1px solid var(--ink);
+    transition:background .2s ease, color .2s ease, transform .15s ease;
+  }
+  .btn:hover, .btn:focus-visible{background:var(--seal);border-color:var(--seal);transform:translateY(-1px);}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);}
+  .btn.ghost:hover, .btn.ghost:focus-visible{background:var(--ink);color:var(--white);}
+  .btn:focus-visible, a:focus-visible, button:focus-visible{outline:2px solid var(--seal);outline-offset:2px;}
+
+  /* HERO — styled as an issued credential */
+  .hero{padding:56px 0 40px;}
+  .credential{
+    border:1.5px solid var(--ink);
+    padding:44px 40px;
+    position:relative;
+    background:var(--white);
+  }
+  .credential::before{
+    content:"";position:absolute;inset:7px;
+    border:1px solid var(--line);
+    pointer-events:none;
+  }
+  .credential-top{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    flex-wrap:wrap;gap:28px;
+    margin-bottom:28px;
+  }
+  .credential-top .eyebrow{margin-bottom:10px;}
+  .credential h1{font-size:clamp(34px,4.8vw,52px);font-weight:600;line-height:1.06;}
+  .credential .role{
+    margin-top:12px;font-size:16.5px;color:var(--ink-soft);max-width:600px;
+  }
+  .badge-strip{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;
+  }
+  .pill{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    padding:4px 10px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    color:var(--ink);
+    font-weight:500;
+  }
+  .pill.highlight{
+    border-color:var(--seal);
+    background:#fdf8f0;
+    color:var(--seal-deep);
+    font-weight:600;
+  }
+  .portrait-stack{
+    display:flex;gap:12px;align-items:flex-start;
+  }
+  .portrait{
+    width:128px;height:164px;object-fit:cover;
+    border:1px solid var(--ink);
+    filter:grayscale(8%);
+  }
+  .fields{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:22px;
+    border-top:1px solid var(--line);padding-top:22px;margin-top:8px;
+  }
+  .field dt{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+  .field dd{margin:0;font-size:14px;color:var(--ink);font-weight:600;}
+  .hero-cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;}
+
+  /* SECTION shell */
+  section{padding:64px 0;}
+  section.alt{background:var(--manila);}
+  .section-head{max-width:700px;margin-bottom:36px;}
+  .section-head h2{font-size:clamp(26px,3.4vw,36px);margin-top:8px;}
+  .section-head p{color:var(--ink-soft);margin-top:12px;font-size:15.5px;}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:start;}
+  .about-grid p{margin:0 0 16px;color:var(--ink-soft);font-size:15.5px;}
+  blockquote{
+    margin:18px 0;padding:16px 0 16px 22px;border-left:2px solid var(--seal);
+    font-family:'Fraunces',serif;font-size:18px;font-style:italic;color:var(--ink);
+  }
+  .stat-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);}
+  .stat-list div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13.5px;}
+  .stat-list dt{font-family:'IBM Plex Mono',monospace;color:var(--muted);letter-spacing:.03em;flex-shrink:0;}
+  .stat-list dd{margin:0;font-weight:600;text-align:right;}
+
+  /* AI SYSTEMS & CURRICULUM MATRIX */
+  .systems-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+  }
+  .system-card{
+    background:var(--white);
+    border:1.5px solid var(--ink);
+    padding:28px 26px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .system-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:12px;
+  }
+  .system-head h3{font-size:20px;font-weight:600;}
+  .system-tag{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    padding:3px 9px;
+    background:var(--manila);
+    color:var(--seal-deep);
+    font-weight:600;
+  }
+  .system-card p{margin:0;font-size:14.5px;color:var(--ink-soft);}
+  .system-card ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-soft);}
+  .system-card li{margin-bottom:5px;}
+  .tech-chips{
+    display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px;
+  }
+  .tech-chips span{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10.5px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:2px 8px;
+    color:var(--ink-soft);
+  }
+
+  /* EXPERIENCE — ledger timeline */
+  .timeline{border-top:1px solid var(--ink);}
+  .role-row{
+    display:grid;grid-template-columns:180px 1fr;gap:28px;
+    padding:28px 0;border-bottom:1px solid var(--line);
+  }
+  .role-row .dates{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--seal-deep);letter-spacing:.02em;padding-top:4px;font-weight:600;}
+  .role-row h3{font-size:19.5px;font-weight:600;}
+  .role-row .org{color:var(--seal-deep);font-size:14.5px;font-weight:600;margin-top:2px;margin-bottom:12px;}
+  .role-row ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:14.5px;}
+  .role-row li{margin-bottom:6px;}
+
+  /* VIDEO */
+  .video-frame{
+    border:1.5px solid var(--ink);padding:10px;background:var(--white);max-width:420px;
+  }
+  .video-frame .ratio{position:relative;width:100%;padding-top:177.7%;background:#000;}
+  .video-frame .ratio iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .video-caption{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-top:10px;text-align:center;letter-spacing:.04em;text-transform:uppercase;}
+  .video-wrap{display:flex;gap:40px;flex-wrap:wrap;align-items:center;}
+  .video-copy{flex:1;min-width:260px;}
+  .video-copy p{color:var(--ink-soft);font-size:15.5px;}
+
+  /* CREDENTIALS LEDGER */
+  .doc-primary{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px;}
+  .ledger-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:1px;background:var(--ink);
+    border:1px solid var(--ink);
+  }
+  .seal-card{
+    background:var(--white);padding:26px 24px;cursor:pointer;
+    display:flex;flex-direction:column;gap:10px;
+    transition:background .2s ease;
+  }
+  .seal-card:hover, .seal-card:focus-visible{background:#fbf9f4;}
+  .seal-mark{
+    width:40px;height:40px;border-radius:50%;
+    border:1.5px solid var(--seal);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-weight:600;color:var(--seal-deep);font-size:13.5px;
+    flex-shrink:0;
+  }
+  .seal-card h3{font-size:16.5px;font-weight:600;margin-top:4px;}
+  .seal-card .issuer{font-size:13px;color:var(--muted);}
+  .seal-card .expand{
+    max-height:0;overflow:hidden;transition:max-height .35s ease;
+  }
+  .seal-card.open .expand{max-height:520px;margin-top:8px;}
+  .expand img{border:1px solid var(--line);margin-bottom:12px;max-height:280px;width:100%;object-fit:contain;background:var(--paper);}
+  .expand .btn{width:100%;justify-content:center;}
+  .toggle-hint{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--seal-deep);letter-spacing:.06em;text-transform:uppercase;margin-top:auto;}
+
+  /* FOOTER */
+  footer{padding:56px 0 60px;border-top:1px solid var(--line);}
+  .foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-end;}
+  .foot-grid h2{font-size:26px;}
+  .foot-grid p{color:var(--ink-soft);margin-top:10px;max-width:420px;font-size:14.5px;}
+  .foot-contact{display:flex;flex-direction:column;gap:6px;font-size:14.5px;align-items:flex-start;}
+  .foot-contact a{text-decoration:none;border-bottom:1px solid var(--line);}
+  .foot-contact a:hover{border-color:var(--seal);}
+  .fine{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-top:34px;letter-spacing:.02em;}
+
+  @media (max-width:860px){
+    .fields{grid-template-columns:repeat(2,1fr);}
+    .about-grid{grid-template-columns:1fr;}
+    .systems-grid{grid-template-columns:1fr;}
+    .role-row{grid-template-columns:1fr;gap:6px;}
+    .credential{padding:30px 22px;}
+    nav.links{display:none;}
+    .video-wrap{flex-direction:column;align-items:flex-start;}
+  }
+</style>
 </head>
-
 <body>
 
-  <header class="nav">
-    <div class="nav-inner">
-      <div class="nav-mark">James W. Gray, M.Ed<span>.</span></div>
-      <nav class="links">
-        <a href="#about">Philosophy</a>
-        <a href="#ai-systems">AI Platforms &amp; Syllabus</a>
-        <a href="#experience">Experience</a>
-        <a href="#video">Introduction</a>
-        <a href="#credentials">Credentials &amp; Papers</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="btn" href="documents/James_Gray_CV.pdf" download>Download AI CV (PDF)</a>
-    </div>
-  </header>
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark">James W. Gray, M.Ed<span>.</span></div>
+    <nav class="links">
+      <a href="#about">Philosophy</a>
+      <a href="#ai-systems">AI Platforms &amp; Syllabus</a>
+      <a href="#experience">Experience</a>
+      <a href="#video">Introduction</a>
+      <a href="#credentials">Credentials &amp; Papers</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="documents/James_Gray_CV.pdf" download>Download AI CV (PDF)</a>
+  </div>
+</header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="wrap">
-        <div class="credential">
-          <div class="credential-top">
-            <div>
-              <div class="eyebrow">AI &amp; Future Technologies Educator — Systems &amp; Field Record</div>
-              <h1>James&nbsp;W.&nbsp;Gray, M.Ed.</h1>
-              <p class="role">
-                AI &amp; Future Studies Teacher (KG–Grade 10), Full-Stack EdTech Systems Architect
-                (<strong>DRGN.FLY</strong>, <strong>DRGN.SIS</strong> &amp; <strong>Remrin AI</strong>), and
-                International Curriculum Director with 20+ years across Iraq, Kuwait, the UAE, Egypt, and the United
-                States.
-              </p>
-              <div class="badge-strip">
-                <span class="pill highlight">★ Google Certified: Generative AI for Educators</span>
-                <span class="pill">M.Ed. Educational Technology (Summa Cum Laude)</span>
-                <span class="pill">Local &amp; Cloud LLM Architect (Ollama · vLLM · Claude · Qwen)</span>
-                <span class="pill">Cambridge CELTA</span>
-              </div>
-            </div>
-            <div class="portrait-stack">
-              <img class="portrait" src="assets/portrait.jpg" alt="Portrait of James W. Gray">
-              <img class="portrait" src="assets/graduation_portrait.jpg" alt="James W. Gray Academic Regalia Portrait">
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="credential">
+        <div class="credential-top">
+          <div>
+            <div class="eyebrow">AI &amp; Future Technologies Educator — Systems &amp; Field Record</div>
+            <h1>James&nbsp;W.&nbsp;Gray, M.Ed.</h1>
+            <p class="role">
+              AI &amp; Future Studies Teacher (KG–Grade 10), Full-Stack EdTech Systems Architect (<strong>DRGN.FLY</strong>, <strong>DRGN.SIS</strong> &amp; <strong>Remrin AI</strong>), and International Curriculum Director with 20+ years across Iraq, Kuwait, the UAE, Egypt, and the United States.
+            </p>
+            <div class="badge-strip">
+              <span class="pill highlight">★ Google Certified: Generative AI for Educators</span>
+              <span class="pill">M.Ed. Educational Technology (Summa Cum Laude)</span>
+              <span class="pill">Local &amp; Cloud LLM Architect (Ollama · vLLM · Claude · Qwen)</span>
+              <span class="pill">Cambridge CELTA</span>
             </div>
           </div>
-          <dl class="fields">
-            <div class="field">
-              <dt>In Service Since</dt>
-              <dd>2003 (20+ Years)</dd>
-            </div>
-            <div class="field">
-              <dt>Core Practice</dt>
-              <dd>K–12 AI &amp; Future Studies · EdTech Engineering</dd>
-            </div>
-            <div class="field">
-              <dt>Taught &amp; Led In</dt>
-              <dd>Iraq · Kuwait · UAE · Egypt · USA</dd>
-            </div>
-            <div class="field">
-              <dt>Proprietary Systems</dt>
-              <dd>DRGN.FLY · DRGN.SIS · Remrin AI</dd>
-            </div>
-          </dl>
-          <div class="hero-cta">
-            <a class="btn" href="documents/James_Gray_CV.pdf" download>Download 2026–2027 AI CV &amp; Cover Letter</a>
-            <a class="btn ghost" href="#ai-systems">Explore AI Platforms Built</a>
-            <a class="btn ghost" href="#credentials">View Degrees, Transcripts &amp; Proposals</a>
+          <div class="portrait-stack">
+            <img class="portrait" src="assets/portrait.jpg" alt="Portrait of James W. Gray">
+            <img class="portrait" src="assets/graduation_portrait.jpg" alt="James W. Gray Academic Regalia Portrait">
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ABOUT & PHILOSOPHY -->
-    <section id="about">
-      <div class="wrap about-grid">
-        <div>
-          <div class="eyebrow">Pedagogy &amp; Engineering</div>
-          <h2 style="margin-top:8px;margin-bottom:20px;">Veteran K–12 classroom leadership meets hands-on AI software
-            engineering.</h2>
-          <p>
-            James W. Gray is an international educator, school director, and AI systems architect who bridges the gap
-            between <strong>classroom pedagogy</strong> and <strong>production AI engineering</strong>. Over nearly two
-            decades teaching and leading schools across Iraq, Kuwait, the UAE, Egypt, and the United States—combined
-            with years of developing local and cloud Large Language Model (LLM) architectures—he has built both the
-            curriculum and the software that make school-wide AI safe, Socratic, and transformative.
-          </p>
-          <p>
-            In the classroom, he teaches <strong>AI &amp; Future Studies across Kindergarten through Grade
-              9/10</strong>: guiding young learners from playful human-AI co-creation and Teachable Machine classifiers
-            to advanced prompt engineering, algorithmic theory, dataset bias analysis, Python/Replit prototyping, and
-            agile Kanban design sprints. Every student project is governed by two foundational principles:
-          </p>
-          <blockquote>
-            &ldquo;Never perform for the learner what the learner presently needs to perform in order to become more
-            capable.&rdquo;
-          </blockquote>
-        </div>
-        <dl class="stat-list">
-          <div>
-            <dt>Education Leadership</dt>
-            <dd>20+ Years (Former Director of 3,000+ Student Campus)</dd>
-          </div>
-          <div>
-            <dt>Grade Levels Taught</dt>
-            <dd>KG – Grade 12 &amp; Military / Faculty Training</dd>
-          </div>
-          <div>
-            <dt>AI Platforms Built</dt>
-            <dd>DRGN.FLY Studio · DRGN.SIS · Remrin AI</dd>
-          </div>
-          <div>
-            <dt>LLM Infrastructure</dt>
-            <dd>Local (Ollama / vLLM / GGUF) &amp; Cloud Frontier APIs</dd>
-          </div>
-          <div>
-            <dt>Curriculum Models</dt>
-            <dd>CCR 4D · Harvard Human Flourishing · Pearson</dd>
-          </div>
-          <div>
-            <dt>Languages</dt>
-            <dd>English (Native) · Arabic (Professional Proficiency)</dd>
-          </div>
-          <div>
-            <dt>Published Author</dt>
-            <dd>3 Published Books · K–12 AI Policy Whitepapers</dd>
-          </div>
+        <dl class="fields">
+          <div class="field"><dt>In Service Since</dt><dd>2003 (20+ Years)</dd></div>
+          <div class="field"><dt>Core Practice</dt><dd>K–12 AI &amp; Future Studies · EdTech Engineering</dd></div>
+          <div class="field"><dt>Taught &amp; Led In</dt><dd>Iraq · Kuwait · UAE · Egypt · USA</dd></div>
+          <div class="field"><dt>Proprietary Systems</dt><dd>DRGN.FLY · DRGN.SIS · Remrin AI</dd></div>
         </dl>
-      </div>
-    </section>
-
-    <!-- AI PLATFORMS & CURRICULUM ARCHITECTED -->
-    <section class="alt" id="ai-systems">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Proprietary Systems &amp; Curriculum</div>
-          <h2>AI platforms, local LLM engines &amp; K–10 curriculum architected.</h2>
-          <p>Built from the ground up by James W. Gray (GRAYWRX LLC) to solve real classroom challenges: child safety,
-            Socratic scaffolding, regional compliance, and teacher workload reduction.</p>
-        </div>
-
-        <div class="systems-grid">
-          <!-- 1. DRGN.FLY -->
-          <div class="system-card">
-            <div class="system-head">
-              <div style="display:flex;align-items:center;gap:12px;">
-                <img src="assets/drgnfly_logo.png" alt="DRGN.FLY" style="width:40px;height:40px;object-fit:contain;">
-                <h3>DRGN.FLY — K–12 AI Learning Studio</h3>
-              </div>
-              <span class="system-tag">Founder &amp; Lead Architect</span>
-            </div>
-            <p>
-              A child-safe, multi-tenant, bilingual (English &amp; Arabic RTL) AI learning and classroom management
-              platform engineered for K–12 schools:
-            </p>
-            <ul>
-              <li><strong>5 Pedagogical AI Stations:</strong> <em>Socratic Tutor</em> (programmed never to hand over
-                unguided homework answers), <em>Bilingual Writing &amp; Pronunciation Coach</em>, <em>Python Coding
-                  &amp; Logic Sandbox</em>, <em>FLUX Creative Image Studio</em> (with pre-generation <strong>Prompt
-                  Shield</strong> filtering), and <em>Teacher Co-Pilot</em>.</li>
-              <li><strong>DRGN DOJO &amp; Classroom Ecosystem:</strong> Smartboard student monster avatars, interactive
-                seating charts with New-Teacher Photo Mode, Web-Audio positive/deterrent feedback, internal
-                <strong>Principal Traffic-Light Daily Reports</strong>, <em>DRGN.GAMES</em> live multiplayer quiz arena,
-                <em>DRGN TUBE</em>, and <em>DRGN.MAIL</em> zero-email homework dropbox.</li>
-              <li><strong>3-Tier Cloud &amp; Local LLM Failover:</strong> Seamlessly routes between OpenRouter frontier
-                models, local air-gapped <strong>Ollama / Qwen / LM Studio</strong> servers, and live Tavily web-search
-                grounding while reducing school AI licensing costs by <strong>95%+</strong>.</li>
-            </ul>
-            <div class="tech-chips">
-              <span>Next.js 16</span><span>TypeScript</span><span>Python</span><span>OpenRouter</span><span>Local Ollama
-                LLMs</span><span>Replicate FLUX</span><span>Supabase RLS</span>
-            </div>
-          </div>
-
-          <!-- 2. DRGN.SIS -->
-          <div class="system-card">
-            <div class="system-head">
-              <h3>DRGN.SIS — 30-Module AI School ERP</h3>
-              <span class="system-tag">Lead Systems Architect</span>
-            </div>
-            <p>
-              A standalone 30-module School Information &amp; Academic Management System built to run independently or
-              pair seamlessly with DRGN.FLY via cryptographic Single Sign-On:
-            </p>
-            <ul>
-              <li><strong>Daily Teacher Classroom Suite:</strong> Interactive <code>Rows × Cols</code> Drag-and-Drop
-                Classroom Seating Planner, visual Seating Plan Attendance register, W1–W16 Minerva Curriculum Lesson
-                Planner, and behavior/merit logging.</li>
-              <li><strong>6-Stage Term Gradebook with AI Sanitizer:</strong> Full weighted mark sheets plus 1-click
-                <strong>&ldquo;Sanitize All Comments (AI)&rdquo;</strong> to transform rough teacher notes into
-                constructive, parent-ready British/International report card narratives.</li>
-              <li><strong>Live Academics &amp; Cryptographic SSO Bridge:</strong> Real-time campus period overview,
-                instant substitution cover finder, multi-currency (IQD/USD) finance modules, and <strong>HMAC-SHA256
-                  Single Sign-On (<code>/api/sso/sis</code>)</strong> with Slide-Over AI Co-Pilot drawers.</li>
-            </ul>
-            <div class="tech-chips">
-              <span>HMAC-SHA256 SSO</span><span>30 ERP Modules</span><span>AI Gradebook Co-Pilot</span><span>Bilingual
-                EN/AR RTL</span><span>Multi-Tenant</span>
-            </div>
-          </div>
-
-          <!-- 3. Remrin AI & Local LLMs -->
-          <div class="system-card">
-            <div class="system-head">
-              <h3>Remrin AI &amp; Local LLM Architecture</h3>
-              <span class="system-tag">Creator &amp; Principal Developer</span>
-            </div>
-            <p>
-              Multi-year R&amp;D platform focused on multi-modal conversational intelligence, long-term RAG memory, and
-              sovereign local LLM inference:
-            </p>
-            <ul>
-              <li><strong>Sovereign &amp; Air-Gapped Local LLMs:</strong> Deployment and quantization (GGUF / AWQ) of
-                open-weight models (<code>Qwen</code>, <code>Llama</code>, <code>DeepSeek</code>, <code>Mistral</code>)
-                via <strong>Ollama, vLLM, and LM Studio</strong> for high-speed, zero-data-leakage school inference.
-              </li>
-              <li><strong>Multi-Modal &amp; RAG Orchestration:</strong> Combines persistent vector memory ("Soul Layer"
-                context), real-time voice synthesis, dynamic document grounding, and live web retrieval.</li>
-            </ul>
-            <div class="tech-chips">
-              <span>Ollama &amp; vLLM</span><span>GGUF Quantization</span><span>RAG &amp; Vector
-                Memory</span><span>Claude / GPT-5 / Gemini</span><span>Web Speech &amp; TTS</span>
-            </div>
-          </div>
-
-          <!-- 4. K-10 AI & Future Studies Syllabus -->
-          <div class="system-card">
-            <div class="system-head">
-              <h3>K–10 AI &amp; Future Studies Curriculum</h3>
-              <span class="system-tag">Curriculum Co-Architect</span>
-            </div>
-            <p>
-              <em>&ldquo;Think Like a Futurist. Build Like an Innovator.&rdquo;</em> A comprehensive vertical AI
-              curriculum deployed across Kindergarten through Secondary:
-            </p>
-            <ul>
-              <li><strong>The 3-Semester Annual Pulse:</strong> <em>Semester 1: Multi-Modal Creativity &amp;
-                  Co-Creation</em> (Firefly, Suno, Soundraw, RunwayML); <em>Semester 2: Applied Data, Classifiers &amp;
-                  AI Helper Bots</em> (Teachable Machine, Dialogflow, Flourish, Replit); <em>Semester 3: Agile Team
-                  Capstones &amp; Public Expos</em>.</li>
-              <li><strong>The Living &ldquo;About &amp; Limits Sheet&rdquo;:</strong> Every student build includes an
-                evolving governance sheet documenting human authorship, AI attribution, model bias/limits, and real
-                peer-testing metrics.</li>
-              <li><strong>CCR 4D &amp; Human Flourishing Alignment:</strong> Maps <em>Knowledge, Skills, Character, and
-                  Meta-Learning</em> alongside <em>Motivation, Identity, Agency, and Purpose</em>.</li>
-            </ul>
-            <div class="tech-chips">
-              <span>CCR 4D Framework</span><span>Agile Kanban Sprints</span><span>About &amp; Limits
-                Governance</span><span>Teachable Machine</span><span>NotebookLM &amp; Replit</span>
-            </div>
-          </div>
+        <div class="hero-cta">
+          <a class="btn" href="documents/James_Gray_CV.pdf" download>Download 2026–2027 AI CV &amp; Cover Letter</a>
+          <a class="btn ghost" href="#ai-systems">Explore AI Platforms Built</a>
+          <a class="btn ghost" href="#credentials">View Degrees, Transcripts &amp; Proposals</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- EXPERIENCE LEDGER -->
-    <section id="experience">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Career Ledger</div>
-          <h2>Academic &amp; AI leadership roles.</h2>
-          <p>Two decades of international teaching, school directorship, and educational technology innovation.</p>
-        </div>
-        <div class="timeline">
-          <div class="role-row">
-            <div class="dates">2025&nbsp;—&nbsp;2026</div>
-            <div>
-              <h3>Lead AI &amp; Future Studies Educator (KG – Grade 9) &amp; AI Systems Architect</h3>
-              <div class="org">Baghdad British International School (BBIS) — Baghdad, Iraq</div>
-              <ul>
-                <li>Taught the full vertical spectrum from Kindergarten and Primary (Years 1–6) through Lower Secondary
-                  (Years 7–9), covering foundational AI literacy, machine classification, advanced prompt engineering,
-                  algorithmic theory, dataset fairness, Python/Replit prototyping, and AI ethics.</li>
-                <li>Co-architected and delivered the school-wide <em>AI &amp; Future Studies</em> curriculum aligned
-                  with the Center for Curriculum Redesign (CCR) 4D Framework, the Harvard Human Flourishing Program, and
-                  Pearson international standards.</li>
-                <li>Embedded visible Agile Kanban boards (<code>To Do → Doing → Done</code>) and the living
-                  <strong>&ldquo;About &amp; Limits Sheet&rdquo;</strong> across every grade level, culminating in
-                  public Gallery Walks, Data Fairs, and AI Mini-Expos.</li>
-                <li>Authored the institutional <em>Integrated School AI Creative Studio</em> technical proposal and
-                  architected the <strong>DRGN.FLY &amp; DRGN.SIS</strong> classroom ecosystem.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="role-row">
-            <div class="dates">2020&nbsp;—&nbsp;Present</div>
-            <div>
-              <h3>Founder, Principal AI Developer &amp; EdTech Consultant</h3>
-              <div class="org">GRAYWRX LLC (DRGN.FLY · DRGN.SIS · Remrin AI) — USA &amp; MENA Region</div>
-              <ul>
-                <li>Direct ongoing R&amp;D in generative AI, local LLM inference servers (Ollama / vLLM / LM Studio),
-                  RAG memory systems, and child-safe Socratic educational platforms.</li>
-                <li>Advise school boards and academic directors on deploying sanction-resilient, privacy-compliant, and
-                  cost-effective K–12 AI ecosystems.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="role-row">
-            <div class="dates">2024&nbsp;—&nbsp;2025</div>
-            <div>
-              <h3>Senior Educator &amp; AI Curriculum Modernization Lead</h3>
-              <div class="org">IQRAA International School — Salmiya, Kuwait</div>
-              <ul>
-                <li>Led upper-secondary instruction for Grades 10–12, integrating AI-assisted Socratic writing, prompt
-                  literacy, and critical revision workflows aligned with university entrance standards.</li>
-                <li>Coordinated cross-grade curriculum planning and mentored junior teachers on ethical classroom AI
-                  adoption and academic integrity.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="role-row">
-            <div class="dates">2019&nbsp;—&nbsp;2024</div>
-            <div>
-              <h3>6th Grade Lead Educator &amp; Digital Assessment Innovator</h3>
-              <div class="org">Islamic Academy of Youngstown — Youngstown, OH, USA</div>
-              <ul>
-                <li>Delivered an integrated curriculum across six core subjects incorporating early AI-assisted writing
-                  coaches, digital logic labs, and differentiated instruction.</li>
-                <li>Pioneered <strong>NWEA MAP data-driven diagnostic workflows</strong> that identified student skill
-                  gaps early in the term, contributing to measurable improvements in student readiness within a single
-                  semester.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="role-row">
-            <div class="dates">2011&nbsp;—&nbsp;2014</div>
-            <div>
-              <h3>Lead Teacher / Instructional Systems Trainer</h3>
-              <div class="org">Kuwait Ministry of Defense — Ali Al-Sabah Military College, Kuwait</div>
-              <ul>
-                <li>Designed and delivered specialized instructional programs and training protocols for Kuwaiti officer
-                  cadets preparing for international cooperation.</li>
-                <li>Honored with <strong>Official Diplomatic Recognition from the Secretary of State of Kuwait</strong>
-                  for achieving historic educational milestones.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="role-row">
-            <div class="dates">2009&nbsp;—&nbsp;2011</div>
-            <div>
-              <h3>Master Teacher Trainer &amp; Professional Development Coordinator</h3>
-              <div class="org">SABIS Educational Systems, Inc. / Abu Dhabi Education Council — Al Ain, UAE</div>
-              <ul>
-                <li>Coordinated and delivered regional professional development programs for Abu Dhabi Education Council
-                  (ADEC) teachers and led IELTS preparation programs.</li>
-                <li>Recognized officially by the Abu Dhabi Education Council for outstanding contributions to education.
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="role-row">
-            <div class="dates">2007&nbsp;—&nbsp;2009</div>
-            <div>
-              <h3>School Director (3,000+ Students · 90+ Teaching Staff)</h3>
-              <div class="org">Al Agamey Model School — Alexandria, Egypt</div>
-              <ul>
-                <li>Directed whole-school administration for a student body of over 3,000 students and 90+ faculty
-                  members.</li>
-                <li>Spearheaded institutional reform initiatives, modern teaching methodologies, and data-informed staff
-                  management systems.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+  <!-- ABOUT & PHILOSOPHY -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div>
+        <div class="eyebrow">Pedagogy &amp; Engineering</div>
+        <h2 style="margin-top:8px;margin-bottom:20px;">Veteran K–12 classroom leadership meets hands-on AI software engineering.</h2>
+        <p>
+          James W. Gray is an international educator, school director, and AI systems architect who bridges the gap between <strong>classroom pedagogy</strong> and <strong>production AI engineering</strong>. Over nearly two decades teaching and leading schools across Iraq, Kuwait, the UAE, Egypt, and the United States—combined with years of developing local and cloud Large Language Model (LLM) architectures—he has built both the curriculum and the software that make school-wide AI safe, Socratic, and transformative.
+        </p>
+        <p>
+          In the classroom, he teaches <strong>AI &amp; Future Studies across Kindergarten through Grade 9/10</strong>: guiding young learners from playful human-AI co-creation and Teachable Machine classifiers to advanced prompt engineering, algorithmic theory, dataset bias analysis, Python/Replit prototyping, and agile Kanban design sprints. Every student project is governed by two foundational principles:
+        </p>
+        <blockquote>
+          &ldquo;Never perform for the learner what the learner presently needs to perform in order to become more capable.&rdquo;
+        </blockquote>
       </div>
-    </section>
+      <dl class="stat-list">
+        <div><dt>Education Leadership</dt><dd>20+ Years (Former Director of 3,000+ Student Campus)</dd></div>
+        <div><dt>Grade Levels Taught</dt><dd>KG – Grade 12 &amp; Military / Faculty Training</dd></div>
+        <div><dt>AI Platforms Built</dt><dd>DRGN.FLY Studio · DRGN.SIS · Remrin AI</dd></div>
+        <div><dt>LLM Infrastructure</dt><dd>Local (Ollama / vLLM / GGUF) &amp; Cloud Frontier APIs</dd></div>
+        <div><dt>Curriculum Models</dt><dd>CCR 4D · Harvard Human Flourishing · Pearson</dd></div>
+        <div><dt>Languages</dt><dd>English (Native) · Arabic (Professional Proficiency)</dd></div>
+        <div><dt>Published Author</dt><dd>3 Published Books · K–12 AI Policy Whitepapers</dd></div>
+      </dl>
+    </div>
+  </section>
 
-    <!-- VIDEO INTRODUCTION -->
-    <section class="alt" id="video">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Introduction</div>
-          <h2>A short video introduction.</h2>
-        </div>
-        <div class="video-wrap">
-          <div class="video-frame">
-            <div class="ratio">
-              <iframe src="https://www.youtube-nocookie.com/embed/jgWqnjRei40"
-                title="James W. Gray — Video Introduction"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            </div>
-            <div class="video-caption">Video introduction</div>
-          </div>
-          <div class="video-copy">
-            <p>A brief personal introduction — how James approaches AI and Future Technologies education, how he builds
-              child-safe Socratic learning systems, and what he brings to an innovative school community.</p>
-          </div>
-        </div>
+  <!-- AI PLATFORMS & CURRICULUM ARCHITECTED -->
+  <section class="alt" id="ai-systems">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Proprietary Systems &amp; Curriculum</div>
+        <h2>AI platforms, local LLM engines &amp; K–10 curriculum architected.</h2>
+        <p>Built from the ground up by James W. Gray (GRAYWRX LLC) to solve real classroom challenges: child safety, Socratic scaffolding, regional compliance, and teacher workload reduction.</p>
       </div>
-    </section>
 
-    <!-- CREDENTIALS, TRANSCRIPTS & AUTHORED PROPOSALS -->
-    <section id="credentials">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="eyebrow">Verified Credentials &amp; Institutional Papers</div>
-          <h2>Degrees, transcripts, licenses &amp; AI proposals.</h2>
-          <p>Click any seal card below to inspect the official document preview and download the high-resolution file.
+      <div class="systems-grid">
+        <!-- 1. DRGN.FLY -->
+        <div class="system-card">
+          <div class="system-head">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img src="assets/drgnfly_logo.png" alt="DRGN.FLY" style="width:40px;height:40px;object-fit:contain;">
+              <h3>DRGN.FLY — K–12 AI Learning Studio</h3>
+            </div>
+            <span class="system-tag">Founder &amp; Lead Architect</span>
+          </div>
+          <p>
+            A child-safe, multi-tenant, bilingual (English &amp; Arabic RTL) AI learning and classroom management platform engineered for K–12 schools:
           </p>
+          <ul>
+            <li><strong>5 Pedagogical AI Stations:</strong> <em>Socratic Tutor</em> (programmed never to hand over unguided homework answers), <em>Bilingual Writing &amp; Pronunciation Coach</em>, <em>Python Coding &amp; Logic Sandbox</em>, <em>FLUX Creative Image Studio</em> (with pre-generation <strong>Prompt Shield</strong> filtering), and <em>Teacher Co-Pilot</em>.</li>
+            <li><strong>DRGN DOJO &amp; Classroom Ecosystem:</strong> Smartboard student monster avatars, interactive seating charts with New-Teacher Photo Mode, Web-Audio positive/deterrent feedback, internal <strong>Principal Traffic-Light Daily Reports</strong>, <em>DRGN.GAMES</em> live multiplayer quiz arena, <em>DRGN TUBE</em>, and <em>DRGN.MAIL</em> zero-email homework dropbox.</li>
+            <li><strong>3-Tier Cloud &amp; Local LLM Failover:</strong> Seamlessly routes between OpenRouter frontier models, local air-gapped <strong>Ollama / Qwen / LM Studio</strong> servers, and live Tavily web-search grounding while reducing school AI licensing costs by <strong>95%+</strong>.</li>
+          </ul>
+          <div class="tech-chips">
+            <span>Next.js 16</span><span>TypeScript</span><span>Python</span><span>OpenRouter</span><span>Local Ollama LLMs</span><span>Replicate FLUX</span><span>Supabase RLS</span>
+          </div>
         </div>
 
-        <div class="doc-primary">
-          <a class="btn" href="documents/James_Gray_CV.pdf" download>Download Full AI &amp; Future Tech CV + Cover
-            Letter (PDF)</a>
-          <a class="btn ghost" href="documents/James_Gray_Interactive_CV.html" target="_blank">Open Print-Ready HTML
-            Edition</a>
-          <a class="btn ghost" href="documents/Integrated_School_AI_Creative_Studio_Proposal.pdf" download>Download
-            School AI Studio Proposal (PDF)</a>
+        <!-- 2. DRGN.SIS -->
+        <div class="system-card">
+          <div class="system-head">
+            <h3>DRGN.SIS — 30-Module AI School ERP</h3>
+            <span class="system-tag">Lead Systems Architect</span>
+          </div>
+          <p>
+            A standalone 30-module School Information &amp; Academic Management System built to run independently or pair seamlessly with DRGN.FLY via cryptographic Single Sign-On:
+          </p>
+          <ul>
+            <li><strong>Daily Teacher Classroom Suite:</strong> Interactive <code>Rows × Cols</code> Drag-and-Drop Classroom Seating Planner, visual Seating Plan Attendance register, W1–W16 Minerva Curriculum Lesson Planner, and behavior/merit logging.</li>
+            <li><strong>6-Stage Term Gradebook with AI Sanitizer:</strong> Full weighted mark sheets plus 1-click <strong>&ldquo;Sanitize All Comments (AI)&rdquo;</strong> to transform rough teacher notes into constructive, parent-ready British/International report card narratives.</li>
+            <li><strong>Live Academics &amp; Cryptographic SSO Bridge:</strong> Real-time campus period overview, instant substitution cover finder, multi-currency (IQD/USD) finance modules, and <strong>HMAC-SHA256 Single Sign-On (<code>/api/sso/sis</code>)</strong> with Slide-Over AI Co-Pilot drawers.</li>
+          </ul>
+          <div class="tech-chips">
+            <span>HMAC-SHA256 SSO</span><span>30 ERP Modules</span><span>AI Gradebook Co-Pilot</span><span>Bilingual EN/AR RTL</span><span>Multi-Tenant</span>
+          </div>
         </div>
 
-        <div class="ledger-grid">
-
-          <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="seal-mark">AI</div>
-            <h3>Generative AI for Educators</h3>
-            <div class="issuer">Google / Grow with Google — Certified</div>
-            <div class="toggle-hint">View &amp; download ▾</div>
-            <div class="expand">
-              <a class="btn ghost" href="documents/Generative_AI_for_Educators_Certificate.pdf" download>Download
-                Official Certificate (PDF)</a>
-            </div>
+        <!-- 3. Remrin AI & Local LLMs -->
+        <div class="system-card">
+          <div class="system-head">
+            <h3>Remrin AI &amp; Local LLM Architecture</h3>
+            <span class="system-tag">Creator &amp; Principal Developer</span>
           </div>
-
-          <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="seal-mark">MEd</div>
-            <h3>Master of Education / Ed-Tech</h3>
-            <div class="issuer">DeVry University — 2012 · Summa Cum Laude</div>
-            <div class="toggle-hint">View &amp; download ▾</div>
-            <div class="expand">
-              <img src="assets/graduation_portrait.jpg" alt="James W. Gray Master's Graduation Regalia">
-              <a class="btn ghost" href="documents/MEd_Educational_Technology_DeVry.pdf" download>Download M.Ed.
-                Credential (PDF)</a>
-            </div>
+          <p>
+            Multi-year R&amp;D platform focused on multi-modal conversational intelligence, long-term RAG memory, and sovereign local LLM inference:
+          </p>
+          <ul>
+            <li><strong>Sovereign &amp; Air-Gapped Local LLMs:</strong> Deployment and quantization (GGUF / AWQ) of open-weight models (<code>Qwen</code>, <code>Llama</code>, <code>DeepSeek</code>, <code>Mistral</code>) via <strong>Ollama, vLLM, and LM Studio</strong> for high-speed, zero-data-leakage school inference.</li>
+            <li><strong>Multi-Modal &amp; RAG Orchestration:</strong> Combines persistent vector memory ("Soul Layer" context), real-time voice synthesis, dynamic document grounding, and live web retrieval.</li>
+          </ul>
+          <div class="tech-chips">
+            <span>Ollama &amp; vLLM</span><span>GGUF Quantization</span><span>RAG &amp; Vector Memory</span><span>Claude / GPT-5 / Gemini</span><span>Web Speech &amp; TTS</span>
           </div>
+        </div>
 
-          <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="seal-mark">BA</div>
-            <h3>Bachelor of Arts in Education</h3>
-            <div class="issuer">Youngstown State University — 2003 (3.50 GPA)</div>
-            <div class="toggle-hint">View &amp; download ▾</div>
-            <div class="expand">
-              <a class="btn ghost" href="documents/BA_Education_Youngstown_State.pdf" download>Download Diploma
-                (PDF)</a>
-            </div>
+        <!-- 4. K-10 AI & Future Studies Syllabus -->
+        <div class="system-card">
+          <div class="system-head">
+            <h3>K–10 AI &amp; Future Studies Curriculum</h3>
+            <span class="system-tag">Curriculum Co-Architect</span>
           </div>
-
-          <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="seal-mark">TR</div>
-            <h3>Official University Transcripts</h3>
-            <div class="issuer">Youngstown State University — 128 Credits · 3.50 GPA</div>
-            <div class="toggle-hint">View &amp; download ▾</div>
-            <div class="expand">
-              <img src="assets/ysu_transcripts.jpg" alt="Youngstown State University Official Transcript">
-              <a class="btn ghost" href="documents/YSU_Official_Transcripts.jpg" download>Download Official
-                Transcript</a>
-            </div>
+          <p>
+            <em>&ldquo;Think Like a Futurist. Build Like an Innovator.&rdquo;</em> A comprehensive vertical AI curriculum deployed across Kindergarten through Secondary:
+          </p>
+          <ul>
+            <li><strong>The 3-Semester Annual Pulse:</strong> <em>Semester 1: Multi-Modal Creativity &amp; Co-Creation</em> (Firefly, Suno, Soundraw, RunwayML); <em>Semester 2: Applied Data, Classifiers &amp; AI Helper Bots</em> (Teachable Machine, Dialogflow, Flourish, Replit); <em>Semester 3: Agile Team Capstones &amp; Public Expos</em>.</li>
+            <li><strong>The Living &ldquo;About &amp; Limits Sheet&rdquo;:</strong> Every student build includes an evolving governance sheet documenting human authorship, AI attribution, model bias/limits, and real peer-testing metrics.</li>
+            <li><strong>CCR 4D &amp; Human Flourishing Alignment:</strong> Maps <em>Knowledge, Skills, Character, and Meta-Learning</em> alongside <em>Motivation, Identity, Agency, and Purpose</em>.</li>
+          </ul>
+          <div class="tech-chips">
+            <span>CCR 4D Framework</span><span>Agile Kanban Sprints</span><span>About &amp; Limits Governance</span><span>Teachable Machine</span><span>NotebookLM &amp; Replit</span>
           </div>
-
-          <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="seal-mark">CE</div>
-            <h3>Cambridge CELTA (Level 5*)</h3>
-            <div class="issuer">University of Cambridge ESOL — November 2012</div>
-            <div class="toggle-hint">View &amp; download ▾</div>
-            <div class="expand">
-              <img src="assets/celta_thumb.jpg" alt="Cambridge CELTA Certificate">
-              <a class="btn ghost" href="documents/CELTA_Certificate.png" download>Download CELTA Certificate</a>
-            </div>
-          </div>
-
-          <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="seal-mark">OH</div>
-            <h3>4-Year Resident Educator License</h3>
-            <div class="issuer">Ohio Department of Education — 2012</div>
-            <div class="toggle-hint">View &amp; download ▾</div>
-            <div class="expand">
-              <img src="assets/ohio_thumb.jpg" alt="Ohio Educator License">
-              <a class="btn ghost" href="documents/Ohio_Educator_License.png" download>Download Ohio License</a>
-            </div>
-          </div>
-
-          <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="seal-mark">TF</div>
-            <h3>TEFL / ITTC Certificate</h3>
-            <div class="issuer">Amideast, Alexandria — 2004</div>
-            <div class="toggle-hint">View &amp; download ▾</div>
-            <div class="expand">
-              <a class="btn ghost" href="documents/TEFL_ITTC_Certificate.pdf" download>Download TEFL Certificate
-                (PDF)</a>
-            </div>
-          </div>
-
-          <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="seal-mark">PR1</div>
-            <h3>Proposal: Integrated School AI Creative Studio</h3>
-            <div class="issuer">Authored by James Gray — Architecture &amp; Cost Model</div>
-            <div class="toggle-hint">View &amp; download ▾</div>
-            <div class="expand">
-              <a class="btn ghost" href="documents/Integrated_School_AI_Creative_Studio_Proposal.pdf" download>Download
-                Technical Proposal (PDF)</a>
-            </div>
-          </div>
-
-          <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
-            <div class="seal-mark">PR2</div>
-            <h3>Proposal: School AI Learning &amp; Innovation Hub</h3>
-            <div class="issuer">Authored by James Gray — Whole-School AI Blueprint</div>
-            <div class="toggle-hint">View &amp; download ▾</div>
-            <div class="expand">
-              <a class="btn ghost" href="documents/Integrated_School_AI_Learning_Innovation_Hub_Proposal.pdf"
-                download>Download Innovation Hub Blueprint (PDF)</a>
-            </div>
-          </div>
-
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- FOOTER -->
-    <footer id="contact">
-      <div class="wrap">
-        <div class="foot-grid">
+  <!-- EXPERIENCE LEDGER -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Career Ledger</div>
+        <h2>Academic &amp; AI leadership roles.</h2>
+        <p>Two decades of international teaching, school directorship, and educational technology innovation.</p>
+      </div>
+      <div class="timeline">
+        <div class="role-row">
+          <div class="dates">2025&nbsp;—&nbsp;2026</div>
           <div>
-            <div class="eyebrow">Contact &amp; Live Demos</div>
-            <h2>Let&apos;s build the future of learning.</h2>
-            <p>Available for international AI &amp; Future Technologies teaching, EdTech leadership, and curriculum
-              director placements. Live interactive demos of <strong>DRGN.FLY</strong> and <strong>DRGN.SIS</strong>
-              available upon request.</p>
-          </div>
-          <div class="foot-contact">
-            <a href="mailto:gr4y74@gmail.com">gr4y74@gmail.com</a>
-            <a href="tel:+12163076363">+1&nbsp;(216)&nbsp;307-6363</a>
-            <span>MENA Region (Baghdad · Kuwait · UAE · Egypt) &amp; Ohio, USA</span>
+            <h3>Lead AI &amp; Future Studies Educator (KG – Grade 9) &amp; AI Systems Architect</h3>
+            <div class="org">Baghdad British International School (BBIS) — Baghdad, Iraq</div>
+            <ul>
+              <li>Taught the full vertical spectrum from Kindergarten and Primary (Years 1–6) through Lower Secondary (Years 7–9), covering foundational AI literacy, machine classification, advanced prompt engineering, algorithmic theory, dataset fairness, Python/Replit prototyping, and AI ethics.</li>
+              <li>Co-architected and delivered the school-wide <em>AI &amp; Future Studies</em> curriculum aligned with the Center for Curriculum Redesign (CCR) 4D Framework, the Harvard Human Flourishing Program, and Pearson international standards.</li>
+              <li>Embedded visible Agile Kanban boards (<code>To Do → Doing → Done</code>) and the living <strong>&ldquo;About &amp; Limits Sheet&rdquo;</strong> across every grade level, culminating in public Gallery Walks, Data Fairs, and AI Mini-Expos.</li>
+              <li>Authored the institutional <em>Integrated School AI Creative Studio</em> technical proposal and architected the <strong>DRGN.FLY &amp; DRGN.SIS</strong> classroom ecosystem.</li>
+            </ul>
           </div>
         </div>
-        <div class="fine">© James W. Gray, M.Ed. — AI &amp; Future Technologies Curriculum Vitae &amp; Systems Portfolio
-          (GRAYWRX LLC).</div>
-      </div>
-    </footer>
-  </main>
 
-  <script>
-    document.querySelectorAll('.seal-card').forEach(function (card) {
-      function toggle(e) {
-        if (e && e.target && e.target.tagName === 'A') return;
-        var isOpen = card.classList.toggle('open');
-        card.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      }
-      card.addEventListener('click', toggle);
-      card.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e); }
-      });
+        <div class="role-row">
+          <div class="dates">2020&nbsp;—&nbsp;Present</div>
+          <div>
+            <h3>Founder, Principal AI Developer &amp; EdTech Consultant</h3>
+            <div class="org">GRAYWRX LLC (DRGN.FLY · DRGN.SIS · Remrin AI) — USA &amp; MENA Region</div>
+            <ul>
+              <li>Direct ongoing R&amp;D in generative AI, local LLM inference servers (Ollama / vLLM / LM Studio), RAG memory systems, and child-safe Socratic educational platforms.</li>
+              <li>Advise school boards and academic directors on deploying sanction-resilient, privacy-compliant, and cost-effective K–12 AI ecosystems.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="role-row">
+          <div class="dates">2024&nbsp;—&nbsp;2025</div>
+          <div>
+            <h3>Senior Educator &amp; AI Curriculum Modernization Lead</h3>
+            <div class="org">IQRAA International School — Salmiya, Kuwait</div>
+            <ul>
+              <li>Led upper-secondary instruction for Grades 10–12, integrating AI-assisted Socratic writing, prompt literacy, and critical revision workflows aligned with university entrance standards.</li>
+              <li>Coordinated cross-grade curriculum planning and mentored junior teachers on ethical classroom AI adoption and academic integrity.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="role-row">
+          <div class="dates">2019&nbsp;—&nbsp;2024</div>
+          <div>
+            <h3>6th Grade Lead Educator &amp; Digital Assessment Innovator</h3>
+            <div class="org">Islamic Academy of Youngstown — Youngstown, OH, USA</div>
+            <ul>
+              <li>Delivered an integrated curriculum across six core subjects incorporating early AI-assisted writing coaches, digital logic labs, and differentiated instruction.</li>
+              <li>Pioneered <strong>NWEA MAP data-driven diagnostic workflows</strong> that identified student skill gaps early in the term, contributing to measurable improvements in student readiness within a single semester.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="role-row">
+          <div class="dates">2011&nbsp;—&nbsp;2014</div>
+          <div>
+            <h3>Lead Teacher / Instructional Systems Trainer</h3>
+            <div class="org">Kuwait Ministry of Defense — Ali Al-Sabah Military College, Kuwait</div>
+            <ul>
+              <li>Designed and delivered specialized instructional programs and training protocols for Kuwaiti officer cadets preparing for international cooperation.</li>
+              <li>Honored with <strong>Official Diplomatic Recognition from the Secretary of State of Kuwait</strong> for achieving historic educational milestones.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="role-row">
+          <div class="dates">2009&nbsp;—&nbsp;2011</div>
+          <div>
+            <h3>Master Teacher Trainer &amp; Professional Development Coordinator</h3>
+            <div class="org">SABIS Educational Systems, Inc. / Abu Dhabi Education Council — Al Ain, UAE</div>
+            <ul>
+              <li>Coordinated and delivered regional professional development programs for Abu Dhabi Education Council (ADEC) teachers and led IELTS preparation programs.</li>
+              <li>Recognized officially by the Abu Dhabi Education Council for outstanding contributions to education.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="role-row">
+          <div class="dates">2007&nbsp;—&nbsp;2009</div>
+          <div>
+            <h3>School Director (3,000+ Students · 90+ Teaching Staff)</h3>
+            <div class="org">Al Agamey Model School — Alexandria, Egypt</div>
+            <ul>
+              <li>Directed whole-school administration for a student body of over 3,000 students and 90+ faculty members.</li>
+              <li>Spearheaded institutional reform initiatives, modern teaching methodologies, and data-informed staff management systems.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO INTRODUCTION -->
+  <section class="alt" id="video">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Introduction</div>
+        <h2>A short video introduction.</h2>
+      </div>
+      <div class="video-wrap">
+        <div class="video-frame">
+          <div class="ratio">
+            <iframe src="https://www.youtube-nocookie.com/embed/jgWqnjRei40" title="James W. Gray — Video Introduction" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="video-caption">Video introduction</div>
+        </div>
+        <div class="video-copy">
+          <p>A brief personal introduction — how James approaches AI and Future Technologies education, how he builds child-safe Socratic learning systems, and what he brings to an innovative school community.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS, TRANSCRIPTS & AUTHORED PROPOSALS -->
+  <section id="credentials">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Verified Credentials &amp; Institutional Papers</div>
+        <h2>Degrees, transcripts, licenses &amp; AI proposals.</h2>
+        <p>Click any seal card below to inspect the official document preview and download the high-resolution file.</p>
+      </div>
+
+      <div class="doc-primary">
+        <a class="btn" href="documents/James_Gray_CV.pdf" download>Download Full AI &amp; Future Tech CV + Cover Letter (PDF)</a>
+        <a class="btn ghost" href="documents/James_Gray_Interactive_CV.html" target="_blank">Open Print-Ready HTML Edition</a>
+        <a class="btn ghost" href="documents/Integrated_School_AI_Creative_Studio_Proposal.pdf" download>Download School AI Studio Proposal (PDF)</a>
+      </div>
+
+      <div class="ledger-grid">
+
+        <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
+          <div class="seal-mark">AI</div>
+          <h3>Generative AI for Educators</h3>
+          <div class="issuer">Google / Grow with Google — Certified</div>
+          <div class="toggle-hint">View &amp; download ▾</div>
+          <div class="expand">
+            <a class="btn ghost" href="documents/Generative_AI_for_Educators_Certificate.pdf" download>Download Official Certificate (PDF)</a>
+          </div>
+        </div>
+
+        <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
+          <div class="seal-mark">MEd</div>
+          <h3>Master of Education / Ed-Tech</h3>
+          <div class="issuer">DeVry University — 2012 · Summa Cum Laude</div>
+          <div class="toggle-hint">View &amp; download ▾</div>
+          <div class="expand">
+            <img src="assets/graduation_portrait.jpg" alt="James W. Gray Master's Graduation Regalia">
+            <a class="btn ghost" href="documents/MEd_Educational_Technology_DeVry.pdf" download>Download M.Ed. Credential (PDF)</a>
+          </div>
+        </div>
+
+        <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
+          <div class="seal-mark">BA</div>
+          <h3>Bachelor of Arts in Education</h3>
+          <div class="issuer">Youngstown State University — 2003 (3.50 GPA)</div>
+          <div class="toggle-hint">View &amp; download ▾</div>
+          <div class="expand">
+            <a class="btn ghost" href="documents/BA_Education_Youngstown_State.pdf" download>Download Diploma (PDF)</a>
+          </div>
+        </div>
+
+        <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
+          <div class="seal-mark">TR</div>
+          <h3>Official University Transcripts</h3>
+          <div class="issuer">Youngstown State University — 128 Credits · 3.50 GPA</div>
+          <div class="toggle-hint">View &amp; download ▾</div>
+          <div class="expand">
+            <img src="assets/ysu_transcripts.jpg" alt="Youngstown State University Official Transcript">
+            <a class="btn ghost" href="documents/YSU_Official_Transcripts.jpg" download>Download Official Transcript</a>
+          </div>
+        </div>
+
+        <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
+          <div class="seal-mark">CE</div>
+          <h3>Cambridge CELTA (Level 5*)</h3>
+          <div class="issuer">University of Cambridge ESOL — November 2012</div>
+          <div class="toggle-hint">View &amp; download ▾</div>
+          <div class="expand">
+            <img src="assets/celta_thumb.jpg" alt="Cambridge CELTA Certificate">
+            <a class="btn ghost" href="documents/CELTA_Certificate.png" download>Download CELTA Certificate</a>
+          </div>
+        </div>
+
+        <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
+          <div class="seal-mark">OH</div>
+          <h3>4-Year Resident Educator License</h3>
+          <div class="issuer">Ohio Department of Education — 2012</div>
+          <div class="toggle-hint">View &amp; download ▾</div>
+          <div class="expand">
+            <img src="assets/ohio_thumb.jpg" alt="Ohio Educator License">
+            <a class="btn ghost" href="documents/Ohio_Educator_License.png" download>Download Ohio License</a>
+          </div>
+        </div>
+
+        <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
+          <div class="seal-mark">TF</div>
+          <h3>TEFL / ITTC Certificate</h3>
+          <div class="issuer">Amideast, Alexandria — 2004</div>
+          <div class="toggle-hint">View &amp; download ▾</div>
+          <div class="expand">
+            <a class="btn ghost" href="documents/TEFL_ITTC_Certificate.pdf" download>Download TEFL Certificate (PDF)</a>
+          </div>
+        </div>
+
+        <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
+          <div class="seal-mark">PR1</div>
+          <h3>Proposal: Integrated School AI Creative Studio</h3>
+          <div class="issuer">Authored by James Gray — Architecture &amp; Cost Model</div>
+          <div class="toggle-hint">View &amp; download ▾</div>
+          <div class="expand">
+            <a class="btn ghost" href="documents/Integrated_School_AI_Creative_Studio_Proposal.pdf" download>Download Technical Proposal (PDF)</a>
+          </div>
+        </div>
+
+        <div class="seal-card" tabindex="0" role="button" aria-expanded="false">
+          <div class="seal-mark">PR2</div>
+          <h3>Proposal: School AI Learning &amp; Innovation Hub</h3>
+          <div class="issuer">Authored by James Gray — Whole-School AI Blueprint</div>
+          <div class="toggle-hint">View &amp; download ▾</div>
+          <div class="expand">
+            <a class="btn ghost" href="documents/Integrated_School_AI_Learning_Innovation_Hub_Proposal.pdf" download>Download Innovation Hub Blueprint (PDF)</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="eyebrow">Contact &amp; Live Demos</div>
+          <h2>Let&apos;s build the future of learning.</h2>
+          <p>Available for international AI &amp; Future Technologies teaching, EdTech leadership, and curriculum director placements. Live interactive demos of <strong>DRGN.FLY</strong> and <strong>DRGN.SIS</strong> available upon request.</p>
+        </div>
+        <div class="foot-contact">
+          <a href="mailto:gr4y74@gmail.com">gr4y74@gmail.com</a>
+          <a href="tel:+12163076363">+1&nbsp;(216)&nbsp;307-6363</a>
+          <span>MENA Region (Baghdad · Kuwait · UAE · Egypt) &amp; Ohio, USA</span>
+        </div>
+      </div>
+      <div class="fine">© James W. Gray, M.Ed. — AI &amp; Future Technologies Curriculum Vitae &amp; Systems Portfolio (GRAYWRX LLC).</div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  document.querySelectorAll('.seal-card').forEach(function(card){
+    function toggle(e){
+      if(e && e.target && e.target.tagName === 'A') return;
+      var isOpen = card.classList.toggle('open');
+      card.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(e); }
     });
-  </script>
+  });
+</script>
 
 </body>
-
 </html>
